@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Регистрация</title>
+    <link rel="stylesheet" th:href="@{/css/staro1.css}">
+</head>
+<body>
+<div class="container">
+    <section class="section" style="max-width:450px; margin:60px auto;">
+        <h2 class="title">Регистрация</h2>
+        <div id="pageError" class="form-error" hidden></div>
+        <form id="regForm" class="add-form">
+            <div class="field">
+                <input type="text" id="username" placeholder="Логин (от 4 символов)">
+                <div class="field-error" data-error="username"></div>
+            </div>
+            <div class="field">
+                <input type="email" id="email" placeholder="Email">
+                <div class="field-error" data-error="email"></div>
+            </div>
+            <div class="field">
+                <input type="password" id="password" placeholder="Пароль (от 8 символов)">
+                <div class="field-error" data-error="password"></div>
+            </div>
+            <button type="submit" class="btn regbtn">Зарегистрироваться</button>
+        </form>
+        <p style="text-align:center; margin-top:16px;">
+            Уже есть аккаунт? <a th:href="@{/login}">Войти</a>
+        </p>
+    </section>
+</div>
+<script th:src="@{/js/app.js}"></script>
+<script>
+    document.getElementById('regForm').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        clearErrors(document);
+        const body = {
+            username: document.getElementById('username').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            password: document.getElementById('password').value
+        };
+        try {
+            await api('POST', '/api/auth/register', body);
+            window.location.href = '/login?registered';
+        } catch (err) {
+            showErrors(document, err);
+        }
+    });
+</script>
+</body>
+</html>

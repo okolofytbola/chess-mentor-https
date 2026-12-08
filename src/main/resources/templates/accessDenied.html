@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Доступ запрещён</title>
+    <link rel="stylesheet" th:href="@{/css/staro1.css}">
+</head>
+<body>
+<div class="container">
+    <section class="section" style="max-width:500px; margin:80px auto; text-align:center;">
+        <h2 class="title" style="color:#c0392b;">Доступ запрещён</h2>
+        <p style="font-size:1.1rem; margin-bottom:24px;">
+            У вас недостаточно прав для просмотра этой страницы.
+        </p>
+        <a th:href="@{/}" class="btn regbtn altbtn">На главную</a>
+    </section>
+</div>
+</body>
+</html>

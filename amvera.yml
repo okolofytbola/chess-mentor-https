@@ -1,0 +1,10 @@
+version: null
+meta:
+  environment: docker
+  toolchain:
+    name: docker
+    version: latest
+build:
+  dockerfilePath: Dockerfile
+run:
+  containerPort: 8080

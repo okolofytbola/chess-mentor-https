@@ -1,0 +1,958 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f7f7f7;
+    color: #333;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ── Навигация ── */
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 14px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 8px 14px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+nav a:hover,
+nav a.current {
+    color: #f0d9b5;
+}
+
+/* ── Кнопки ── */
+.btn {
+    color: white;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 5px;
+    font-weight: 600;
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+}
+
+.loginbtn {
+    background: transparent;
+    border: 2px solid #f0d9b5;
+    color: #f0d9b5;
+}
+
+.loginbtn:hover {
+    background: #f0d9b5;
+    color: #2c3e50;
+}
+
+.regbtn {
+    background: #f0d9b5;
+    color: #2c3e50;
+}
+
+.regbtn:hover {
+    background: #e8c99a;
+}
+
+.altbtn {
+    background: #4a6491;
+    color: white;
+}
+
+.altbtn:hover {
+    background: #3a5480;
+}
+
+/* ── Главная страница ── */
+.hero {
+    background: linear-gradient(to bottom right, #2c3e50, #4a6491);
+    color: white;
+    text-align: center;
+    padding: 80px 32px;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 40px;
+    opacity: 0.85;
+}
+
+/* ── Карточки на главной ── */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 28px 20px;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.card:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-3px);
+}
+
+.card h3 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* ── Секции ── */
+.section {
+    padding: 50px 0;
+}
+
+.title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 36px;
+    color: #2c3e50;
+}
+
+/* ── Форма добавления ── */
+.add-form {
+    background: white;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.add-form input,
+.add-form select {
+    flex: 1 1 200px;
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.add-form input:focus,
+.add-form select:focus {
+    outline: none;
+    border-color: #4a6491;
+    box-shadow: 0 0 0 2px rgba(74, 100, 145, 0.2);
+}
+
+.field-error {
+    color: #c0392b;
+    font-size: 12px;
+    width: 100%;
+    margin-top: -8px;
+}
+
+.form-error {
+    background: #fdecea;
+    border: 1px solid #e6a6a0;
+    border-radius: 6px;
+    color: #9f2f25;
+    font-size: 14px;
+    margin: -20px 0 22px;
+    padding: 12px 14px;
+}
+
+/* ── Поиск ── */
+.search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 24px;
+    background: white;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.search-bar input {
+    flex: 1 1 160px;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.search-bar label {
+    font-size: 13px;
+    color: #555;
+    white-space: nowrap;
+}
+
+/* ── Таблица ── */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+}
+
+.data-table thead {
+    background: #2c3e50;
+    color: white;
+}
+
+.data-table th,
+.data-table td {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.data-table tbody tr:hover {
+    background: #eef1f5;
+}
+
+.data-table td .btn {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+/* ── Пагинация ── */
+.pagination {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.pagination a {
+    padding: 6px 14px;
+    background: #2c3e50;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.pagination a:hover {
+    background: #4a6491;
+}
+
+/* ── Поля форм ── */
+.field {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field label {
+    font-size: 12px;
+    color: #555;
+}
+
+.add-form .field input,
+.add-form .field select,
+.add-form .field textarea {
+    flex: none;
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.field .field-error {
+    margin-top: 0;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    width: 100%;
+}
+
+.form-ok {
+    background: #eaf6ec;
+    border: 1px solid #a5d6a7;
+    border-radius: 6px;
+    color: #2e7d32;
+    font-size: 14px;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+}
+
+.form-error[hidden],
+.result[hidden] {
+    display: none;
+}
+
+.btn.danger {
+    background: #c0392b;
+}
+
+.btn.danger:hover {
+    background: #a5311f;
+}
+
+.data-table td.actions {
+    white-space: normal;
+    min-width: 150px;
+}
+
+.data-table td.actions .btn {
+    margin: 2px 0;
+}
+
+.nav-user {
+    color: #ccc;
+    margin: 0 10px;
+}
+
+.role-box {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.roles-field {
+    flex: 1 1 260px;
+    justify-content: center;
+}
+
+/* ── Статистика на главной ── */
+.stats {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.stat {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 14px 26px;
+    font-size: 14px;
+}
+
+.stat span {
+    display: block;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* ── Каталог уроков ── */
+.lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.lesson-card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+    color: #333;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.lesson-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.lesson-card h3 {
+    color: #2c3e50;
+}
+
+.lesson-card p {
+    font-size: 14px;
+    flex: 1;
+}
+
+.badge {
+    display: inline-block;
+    align-self: flex-start;
+    background: #2c3e50;
+    color: #f0d9b5;
+    border-radius: 12px;
+    padding: 2px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge.alt {
+    background: #4a6491;
+    color: white;
+}
+
+.meta {
+    font-size: 13px;
+    color: #777;
+}
+
+.progress {
+    height: 8px;
+    background: #e3e7ee;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    background: #4caf50;
+}
+
+.empty {
+    text-align: center;
+    color: #777;
+    padding: 24px;
+}
+
+/* ── Страница урока ── */
+.back {
+    color: #4a6491;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.lesson-head {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.lesson-desc {
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.subtitle {
+    margin: 30px 0 14px;
+    color: #2c3e50;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    background: white;
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.task-item.solved {
+    border-left: 5px solid #4caf50;
+}
+
+.task-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #2c3e50;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.task-item.solved .task-num {
+    background: #4caf50;
+}
+
+.task-body {
+    flex: 1;
+}
+
+.task-body p {
+    font-size: 14px;
+    margin: 2px 0;
+}
+
+/* ── Доска для задач ── */
+.task-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 64px);
+    grid-template-rows: repeat(8, 64px);
+    border: 4px solid #2c3e50;
+    border-radius: 4px;
+    user-select: none;
+}
+
+.sq {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.sq.light {
+    background: #f0d9b5;
+}
+
+.sq.dark {
+    background: #b58863;
+}
+
+.sq.selected {
+    background: #f6f669;
+}
+
+.sq.target::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(74, 100, 145, 0.55);
+    position: absolute;
+}
+
+.piece {
+    font-size: 46px;
+    line-height: 1;
+    font-family: "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols 2", sans-serif;
+}
+
+.piece.white {
+    color: #fff;
+    text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 3px #000;
+}
+
+.piece.black {
+    color: #111;
+}
+
+.board-caption {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.task-side {
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.result {
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.result.ok {
+    background: #eaf6ec;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.result.bad {
+    background: #fdecea;
+    color: #9f2f25;
+    border: 1px solid #e6a6a0;
+}
+
+.manual {
+    display: flex;
+    gap: 8px;
+}
+
+.manual input {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.teacher {
+    color: #4a6491;
+}
+
+@media (max-width: 640px) {
+    .board {
+        grid-template-columns: repeat(8, 40px);
+        grid-template-rows: repeat(8, 40px);
+    }
+
+    .piece {
+        font-size: 28px;
+    }
+}
+
+/* ── Исправление форм: флажки и роли ── */
+.add-form input[type="checkbox"],
+.role-box input[type="checkbox"] {
+    flex: none;
+    width: auto;
+    padding: 0;
+    margin: 0 5px 0 0;
+    accent-color: #2c3e50;
+    cursor: pointer;
+}
+
+.role-box {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 12px;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.roles-field {
+    flex: 1 1 300px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    min-height: 38px;
+}
+
+.roles-field .field-error {
+    flex-basis: 100%;
+}
+
+.roles-cell {
+    white-space: nowrap;
+}
+
+.add-form > .btn {
+    align-self: flex-start;
+}
+
+.field.wide {
+    flex: 1 1 100%;
+}
+
+/* ── Тренажёр на главной ── */
+.statbar {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 22px 0 8px;
+}
+
+.statbar .stat {
+    background: #2c3e50;
+    color: #f0d9b5;
+    border: none;
+    padding: 10px 24px;
+}
+
+.statbar .stat span {
+    color: white;
+}
+
+.task-title {
+    color: #2c3e50;
+    font-size: 22px;
+}
+
+.task-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.note {
+    background: #f1f4f9;
+    border-left: 4px solid #4a6491;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+.note[hidden],
+.hint[hidden] {
+    display: none;
+}
+
+.hint {
+    background: #fff8e1;
+    border-left: 4px solid #f0b400;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+.picker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.picker-head .title {
+    margin: 0;
+}
+
+.picker-head select {
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.task-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.task-chip {
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    border: 2px solid #c9d1de;
+    background: white;
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c3e50;
+    cursor: pointer;
+}
+
+.task-chip:hover {
+    border-color: #4a6491;
+}
+
+.task-chip.solved {
+    background: #4caf50;
+    border-color: #4caf50;
+    color: white;
+}
+
+.task-chip.current {
+    outline: 3px solid #f0b400;
+}
+
+/* ── Лекция ── */
+.lecture {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.lecture-fig {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.lecture-fig img {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.lecture-text {
+    flex: 1 1 320px;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.lecture-text p {
+    margin-bottom: 14px;
+}
+
+.card-img {
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+.roles-cell .role-box {
+    display: flex;
+    margin: 2px 0;
+}
+
+.board {
+    position: relative;
+}
+
+.board .arrows {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.board.small {
+    grid-template-columns: repeat(8, 40px);
+    grid-template-rows: repeat(8, 40px);
+    border-width: 3px;
+}
+
+.board.small .piece {
+    font-size: 29px;
+}
+
+.board.small .sq {
+    cursor: default;
+}
+
+.lecture-text {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.lecture-board,
+.lecture-img {
+    margin: 22px auto;
+    text-align: center;
+}
+
+.lecture-board .board {
+    display: inline-grid;
+}
+
+.lecture-board figcaption,
+.lecture-img figcaption {
+    font-size: 14px;
+    color: #555;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.lecture-img img {
+    max-width: 100%;
+    border-radius: 6px;
+}
+
+.task-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.review {
+    background: white;
+    border-radius: 8px;
+    padding: 10px 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.review summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #4a6491;
+}
+
+.review-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 12px;
+}
+
+.review-notes {
+    flex: 1 1 260px;
+    list-style: none;
+    font-size: 14px;
+}
+
+.review-notes li {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border-left: 4px solid #4caf50;
+    background: #eaf6ec;
+    border-radius: 4px;
+}
+
+.review-notes li.bad {
+    border-left-color: #c0392b;
+    background: #fdecea;
+}
+
+.locked {
+    padding-left: 6px;
+}
+
+@media (max-width: 640px) {
+    .board.small {
+        grid-template-columns: repeat(8, 34px);
+        grid-template-rows: repeat(8, 34px);
+    }
+}

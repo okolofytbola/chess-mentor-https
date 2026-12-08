@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход</title>
+    <link rel="stylesheet" th:href="@{/css/staro1.css}">
+</head>
+<body>
+<div class="container">
+    <section class="section" style="max-width:400px; margin:80px auto;">
+        <h2 class="title">Вход в систему</h2>
+        <div class="form-error" th:if="${param.error}">Неверный логин или пароль.</div>
+        <div class="form-ok" th:if="${param.logout}">Вы вышли из системы.</div>
+        <div class="form-ok" th:if="${param.registered}">Регистрация выполнена, теперь можно войти.</div>
+        <form th:action="@{/login}" method="post" class="add-form">
+            <input type="text" name="username" placeholder="Логин" required>
+            <input type="password" name="password" placeholder="Пароль" required>
+            <button type="submit" class="btn regbtn">Войти</button>
+        </form>
+        <p style="text-align:center; margin-top:16px;">
+            Нет аккаунта? <a th:href="@{/registration}">Зарегистрироваться</a>
+        </p>
+    </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="header(active)">
+    <nav>
+        <ul>
+            <li><a th:href="@{/}" th:classappend="${active == 'home'} ? 'current'">Задачи</a></li>
+            <li><a th:href="@{/theory}" th:classappend="${active == 'theory'} ? 'current'">Теория</a></li>
+            <li sec:authorize="hasAnyAuthority('ADMIN','TEACHER')">
+                <a th:href="@{/lessons}" th:classappend="${active == 'lessons'} ? 'current'">Уроки</a>
+            </li>
+            <li sec:authorize="hasAnyAuthority('ADMIN','TEACHER')">
+                <a th:href="@{/exercises}" th:classappend="${active == 'exercises'} ? 'current'">Упражнения</a>
+            </li>
+            <li sec:authorize="hasAnyAuthority('ADMIN','TEACHER')">
+                <a th:href="@{/positions}" th:classappend="${active == 'positions'} ? 'current'">Позиции</a>
+            </li>
+            <li sec:authorize="hasAnyAuthority('ADMIN','TEACHER')">
+                <a th:href="@{/moves}" th:classappend="${active == 'moves'} ? 'current'">Ходы</a>
+            </li>
+            <li sec:authorize="hasAnyAuthority('ADMIN','TEACHER')">
+                <a th:href="@{/categories}" th:classappend="${active == 'categories'} ? 'current'">Категории</a>
+            </li>
+            <li sec:authorize="hasAuthority('ADMIN')">
+                <a th:href="@{/admin/users}" th:classappend="${active == 'users'} ? 'current'">Пользователи</a>
+            </li>
+            <li style="margin-left:auto;">
+                <a th:href="@{/swagger-ui.html}" target="_blank" sec:authorize="hasAuthority('ADMIN')">API</a>
+                <span sec:authentication="name" class="nav-user"></span>
+                <form th:action="@{/logout}" method="post" style="display:inline;">
+                    <button type="submit" class="btn loginbtn">Выйти</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+</header>
+</body>
+</html>

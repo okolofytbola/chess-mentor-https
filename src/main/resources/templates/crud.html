@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChessMentor</title>
+    <link rel="stylesheet" th:href="@{/css/staro1.css}">
+</head>
+<body th:attr="data-entity=${entity}">
+<div class="container">
+    <div th:replace="~{fragments :: header(${entity})}"></div>
+    <div id="app"></div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+<script th:src="@{/js/crud.js}"></script>
+<script th:src="@{/js/configs.js}"></script>
+<script>
+    initCrud(CRUD_CONFIGS[document.body.dataset.entity]);
+</script>
+</body>
+</html>
